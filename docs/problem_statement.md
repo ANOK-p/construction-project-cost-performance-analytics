@@ -21,7 +21,7 @@ delays and supplier and contractor spending. Power BI dashboards present
 these results so management can monitor cost and performance in one view.
 
 ## Scope of this version
-Included: 6 tables, 8 analytical queries, 2 views, 2 Power BI pages
+Included: 7 tables, 8 analytical queries, 2 views, 2 Power BI pages
 (Executive Overview and Financial Analysis).
 Planned for later: staging and data cleaning layer, Project Performance and
 Procurement dashboards, stored procedures, triggers, backup and roles, and

@@ -1,12 +1,61 @@
-# construction-project-cost-performance-analytics
-Construction project cost and performance analytics using MySQL and Power BI
+# Construction Project Cost & Performance Analytics
 
-## Status (work in progress)
+A MySQL and Power BI project that simulates a construction company in Maharashtra, India. It tracks project budgets, expenses, purchase orders, suppliers and contractors, so management can see which projects are over budget or delayed.
 
-Done: database schema (7 tables), ER diagram, lookup data (contractors, suppliers, expense categories).
+**All data in this project is synthetic. It does not belong to any real company.**
 
-In progress: project, budget, purchase order and expense data.
+## Database design
 
-Planned: analytical SQL queries, views, Power BI dashboards.
+![ER diagram](screenshots/er_diagram.png)
 
-All data in this project is synthetic.
+| Table | One row represents |
+|---|---|
+| contractors | One contractor company |
+| suppliers | One material supplier |
+| expense_categories | One cost category (Labour, Material, Equipment, Subcontractor, Overheads) |
+| projects | One construction project, with planned, expected and actual dates |
+| project_budgets | The budget for one project in one category |
+| purchase_orders | One order placed with a supplier for a project |
+| expenses | One amount spent, optionally linked to a purchase order |
+
+## How to run
+
+Run the scripts in `sql/` in this order, using MySQL 8.0:
+
+1. `01_schema.sql` creates the database and tables (it drops and recreates the database)
+2. `02_lookup_data.sql` loads expense categories
+3. `03_projects_data.sql` loads 12 projects
+4. `03b_fix_expected_dates.sql` adjusts forecast end dates for active projects
+5. `04_budgets_data.sql` generates 60 budget rows
+6. `05_purchase_orders_data.sql` loads 41 purchase orders
+7. `06_expenses_data.sql` generates 861 expenses
+
+Contractors and suppliers are loaded from `data/contractors.csv` and `data/suppliers.csv` with the MySQL Workbench Table Data Import Wizard. Run that step after `01_schema.sql` and before `03_projects_data.sql`.
+
+## Data summary
+
+| Table | Rows |
+|---|---|
+| contractors | 5 |
+| suppliers | 8 |
+| expense_categories | 5 |
+| projects | 12 (5 completed, 5 active, 2 planned) |
+| project_budgets | 60 |
+| purchase_orders | 41 |
+| expenses | 861 |
+
+## Status
+
+| Item | State |
+|---|---|
+| Problem statement and business questions | Done |
+| Schema (7 tables) and ER diagram | Done |
+| Synthetic data for all 7 tables | Done |
+| Analytical SQL queries | Planned |
+| Views | Planned |
+| Power BI dashboards | Planned |
+
+## Documents
+
+- [Problem statement](docs/problem_statement.md)
+- [Business questions](docs/business_questions.md)
