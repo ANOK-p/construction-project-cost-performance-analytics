@@ -30,10 +30,13 @@ Run the scripts in `sql/` in this order, using MySQL 8.0:
 6. `04_budgets_data.sql` generates 60 budget rows
 7. `05_purchase_orders_data.sql` loads 41 purchase orders
 8. `06_expenses_data.sql` generates 861 expenses
+9. `08_views.sql` creates two reporting views for Power BI
 
 Contractors and suppliers are loaded from `data/contractors.csv` and `data/suppliers.csv` with the MySQL Workbench Table Data Import Wizard. Run that step after `01_schema.sql` and before `03_projects_data.sql`.
 
 Expense categories are loaded by `02_lookup_data.sql`; `data/expense_categories.csv` is kept for reference.
+
+`07_analytical_queries.sql` holds the analytical queries. Run it after the data is loaded.
 
 ## Data summary
 
@@ -54,8 +57,8 @@ Expense categories are loaded by `02_lookup_data.sql`; `data/expense_categories.
 | Problem statement and business questions | Done |
 | Schema (7 tables) and ER diagram | Done |
 | Synthetic data for all 7 tables | Done |
-| Analytical SQL queries | Planned |
-| Views | Planned |
+| Analytical SQL queries | 5 of 8 done (Q1 to Q5); Q6 to Q8 planned |
+| Views | Done (2 views) |
 | Power BI dashboards | Planned |
 
 ## Documents
