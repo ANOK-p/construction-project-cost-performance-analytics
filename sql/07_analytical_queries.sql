@@ -49,3 +49,24 @@ FROM expense_categories c
 JOIN budget_cat b ON b.category_id = c.category_id
 LEFT JOIN spent_cat s ON s.category_id = c.category_id
 ORDER BY variance DESC;
+
+-- Q3: Monthly expenditure trend across all projects
+SELECT DATE_FORMAT(expense_date, '%Y-%m') AS expense_month,
+       COUNT(*)                          AS expense_count,
+       SUM(amount)                       AS monthly_spend
+FROM expenses
+GROUP BY DATE_FORMAT(expense_date, '%Y-%m')
+ORDER BY expense_month;
+
+-- Q3b: Monthly spend with a running (cumulative) total
+WITH monthly AS (
+    SELECT DATE_FORMAT(expense_date, '%Y-%m') AS expense_month,
+           SUM(amount) AS monthly_spend
+    FROM expenses
+    GROUP BY DATE_FORMAT(expense_date, '%Y-%m')
+)
+SELECT expense_month,
+       monthly_spend,
+       SUM(monthly_spend) OVER (ORDER BY expense_month) AS cumulative_spend
+FROM monthly
+ORDER BY expense_month;
