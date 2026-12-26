@@ -70,3 +70,22 @@ SELECT expense_month,
        SUM(monthly_spend) OVER (ORDER BY expense_month) AS cumulative_spend
 FROM monthly
 ORDER BY expense_month;
+
+-- Q4: Delayed projects and delay in days
+-- Finish date = actual end date if completed, otherwise the expected end date.
+SELECT project_name,
+       status,
+       planned_end_date,
+       COALESCE(actual_end_date, expected_end_date) AS finish_date,
+       DATEDIFF(COALESCE(actual_end_date, expected_end_date), planned_end_date) AS delay_days
+FROM projects
+WHERE DATEDIFF(COALESCE(actual_end_date, expected_end_date), planned_end_date) > 0
+ORDER BY delay_days DESC;
+
+-- Q5: Average completion percentage by project status
+SELECT status,
+       COUNT(*)                         AS project_count,
+       ROUND(AVG(completion_percent), 1) AS avg_completion_percent
+FROM projects
+GROUP BY status
+ORDER BY avg_completion_percent DESC;
