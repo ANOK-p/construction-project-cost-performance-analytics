@@ -26,11 +26,14 @@ Run the scripts in `sql/` in this order, using MySQL 8.0:
 2. `02_lookup_data.sql` loads expense categories
 3. `03_projects_data.sql` loads 12 projects
 4. `03b_fix_expected_dates.sql` adjusts forecast end dates for active projects
-5. `04_budgets_data.sql` generates 60 budget rows
-6. `05_purchase_orders_data.sql` loads 41 purchase orders
-7. `06_expenses_data.sql` generates 861 expenses
+5. `03c_fix_contractors.sql` renames two contractors to general builders
+6. `04_budgets_data.sql` generates 60 budget rows
+7. `05_purchase_orders_data.sql` loads 41 purchase orders
+8. `06_expenses_data.sql` generates 861 expenses
 
 Contractors and suppliers are loaded from `data/contractors.csv` and `data/suppliers.csv` with the MySQL Workbench Table Data Import Wizard. Run that step after `01_schema.sql` and before `03_projects_data.sql`.
+
+Expense categories are loaded by `02_lookup_data.sql`; `data/expense_categories.csv` is kept for reference.
 
 ## Data summary
 
