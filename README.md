@@ -18,7 +18,8 @@ The Power BI file is `powerbi/construction_analytics.pbix`. It reads two SQL vie
 - Total spending is about 151.9 crore INR against a total budget of 224 crore INR (the budget includes two planned projects that have not started).
 - 6 projects are delayed against their planned end date. Skyline Residency and Nagpur IT Park are about 365 days behind.
 - Labour (about 30%) and Material (about 28%) make up most of the spending.
-- 9 of 41 purchase orders were delivered late.
+- Two suppliers, Maharashtra Steel Mart (35.8%) and Shree Cement Traders (28.6%), receive about 64% of the purchase order value, and each has 4 late deliveries out of 9 late deliveries in total.
+- Deccan Infra Contractors has the largest portfolio (830 million INR) and the worst cost result: its completed project finished 16.0% over budget, and 2 of its 3 projects are delayed.
 
 ## Database design
 
@@ -52,7 +53,20 @@ Contractors and suppliers are loaded from `data/contractors.csv` and `data/suppl
 
 Expense categories are loaded by `02_lookup_data.sql`; `data/expense_categories.csv` is kept for reference.
 
-`07_analytical_queries.sql` holds the analytical queries. Run it after the data is loaded.
+`07_analytical_queries.sql` holds the eight analytical queries (Q1 to Q8). Run it after the data and the views exist, because Q8 reads from `v_project_financials`.
+
+## Analytical queries
+
+| Query | Business question | SQL techniques |
+|---|---|---|
+| Q1 | Which projects are over budget, and by how much? | CTEs, JOIN, WHERE |
+| Q2 | Budget vs actual spending by expense category | CTEs, LEFT JOIN, IFNULL |
+| Q3 | Monthly expenditure trend, with a running total | GROUP BY, window function |
+| Q4 | Which projects are delayed, and by how many days? | COALESCE, DATEDIFF |
+| Q5 | Average completion percentage by project status | AVG, GROUP BY |
+| Q6 | Which suppliers receive the most purchase order value, and what share? | JOIN, GROUP BY, window function |
+| Q7 | Which suppliers have the most late or pending orders? | CASE, GROUP BY, HAVING |
+| Q8 | How do contractors perform on cost and schedule? | CASE, aggregates over a view |
 
 ## Data summary
 
@@ -73,10 +87,11 @@ Expense categories are loaded by `02_lookup_data.sql`; `data/expense_categories.
 | Problem statement and business questions | Done |
 | Schema (7 tables) and ER diagram | Done |
 | Synthetic data for all 7 tables | Done |
-| Analytical SQL queries | 5 of 8 done (Q1 to Q5); Q6 to Q8 planned |
+| Analytical SQL queries | Done (Q1 to Q8) |
 | Views | Done (2 views) |
 | Power BI dashboards | 2 pages done (Executive Overview, Financial Analysis); Project Performance and Procurement pages planned |
 | Staging and cleaning layer, stored procedures, triggers, backup and roles | Planned |
+| Earned value metrics (CPI/SPI) | Planned |
 
 ## Documents
 

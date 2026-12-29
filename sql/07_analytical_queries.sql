@@ -89,3 +89,44 @@ SELECT status,
 FROM projects
 GROUP BY status
 ORDER BY avg_completion_percent DESC;
+
+-- Q6: Which suppliers receive the most purchase order value, and what share of procurement?
+-- Cancelled orders are excluded.
+SELECT s.supplier_name,
+       COUNT(*)                AS po_count,
+       SUM(po.po_amount)       AS total_po_value,
+       ROUND(SUM(po.po_amount) * 100 / SUM(SUM(po.po_amount)) OVER (), 1) AS share_pct
+FROM purchase_orders po
+JOIN suppliers s ON s.supplier_id = po.supplier_id
+WHERE po.status <> 'CANCELLED'
+GROUP BY s.supplier_id, s.supplier_name
+ORDER BY total_po_value DESC;
+
+-- Q7: Which suppliers have the most late or pending purchase orders?
+SELECT s.supplier_name,
+       COUNT(*) AS po_count,
+       SUM(CASE WHEN po.status = 'DELIVERED'
+                 AND po.actual_delivery_date > po.expected_delivery_date THEN 1 ELSE 0 END) AS late_deliveries,
+       SUM(CASE WHEN po.status = 'PENDING' THEN 1 ELSE 0 END) AS pending_orders,
+       SUM(CASE WHEN po.status = 'DELIVERED'
+                 AND po.actual_delivery_date > po.expected_delivery_date THEN 1 ELSE 0 END)
+       + SUM(CASE WHEN po.status = 'PENDING' THEN 1 ELSE 0 END) AS problem_orders
+FROM purchase_orders po
+JOIN suppliers s ON s.supplier_id = po.supplier_id
+GROUP BY s.supplier_id, s.supplier_name
+HAVING problem_orders > 0
+ORDER BY problem_orders DESC, late_deliveries DESC, s.supplier_name;
+
+-- Q8: How do contractors perform on cost and schedule?
+-- Cost variance is measured on completed projects only (active projects are not finished).
+SELECT contractor_name,
+       COUNT(*)                                              AS projects,
+       SUM(total_budget)                                     AS portfolio_value,
+       SUM(CASE WHEN status = 'COMPLETED' THEN 1 ELSE 0 END) AS completed_projects,
+       ROUND(SUM(CASE WHEN status = 'COMPLETED' THEN variance END)
+             / SUM(CASE WHEN status = 'COMPLETED' THEN total_budget END) * 100, 1) AS completed_variance_pct,
+       SUM(CASE WHEN delay_days > 0 THEN 1 ELSE 0 END)       AS delayed_projects,
+       ROUND(AVG(CASE WHEN delay_days > 0 THEN delay_days END), 0) AS avg_delay_days
+FROM v_project_financials
+GROUP BY contractor_name
+ORDER BY delayed_projects DESC, portfolio_value DESC;
