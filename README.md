@@ -4,6 +4,22 @@ A MySQL and Power BI project that simulates a construction company in Maharashtr
 
 **All data in this project is synthetic. It does not belong to any real company.**
 
+## Dashboards
+
+![Executive Overview](screenshots/dashboard_executive_overview.png)
+
+![Financial Analysis](screenshots/dashboard_financial_analysis.png)
+
+The Power BI file is `powerbi/construction_analytics.pbix`. It reads two SQL views (`v_project_financials` and `v_expense_detail`) from a local MySQL server (`localhost`, database `construction_analytics`). Enter your own MySQL credentials when you open it.
+
+## Key findings
+
+- 3 of the 10 projects that have started are over budget: Central Business Tower (16.0% over, 40 million INR), Nagpur IT Park (6.2%) and Harbour View Offices (1.4%).
+- Total spending is about 151.9 crore INR against a total budget of 224 crore INR (the budget includes two planned projects that have not started).
+- 6 projects are delayed against their planned end date. Skyline Residency and Nagpur IT Park are about 365 days behind.
+- Labour (about 30%) and Material (about 28%) make up most of the spending.
+- 9 of 41 purchase orders were delivered late.
+
 ## Database design
 
 ![ER diagram](screenshots/er_diagram.png)
@@ -59,7 +75,8 @@ Expense categories are loaded by `02_lookup_data.sql`; `data/expense_categories.
 | Synthetic data for all 7 tables | Done |
 | Analytical SQL queries | 5 of 8 done (Q1 to Q5); Q6 to Q8 planned |
 | Views | Done (2 views) |
-| Power BI dashboards | Planned |
+| Power BI dashboards | 2 pages done (Executive Overview, Financial Analysis); Project Performance and Procurement pages planned |
+| Staging and cleaning layer, stored procedures, triggers, backup and roles | Planned |
 
 ## Documents
 
